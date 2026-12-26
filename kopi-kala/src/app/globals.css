@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  --color-espresso: #2b1610;
+  --color-roast: #44261b;
+  --color-cream: #f7e8cc;
+  --color-milk: #fdf6e7;
+  --color-terra: #b4442a;
+  --color-terra-deep: #96351f;
+
+  --font-display: var(--font-dela), "Arial Black", sans-serif;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+
+  --text-hero: clamp(2.7rem, 0.9rem + 7.6vw, 9.25rem);
+  --text-hero--line-height: 0.98;
+  --text-title: clamp(2.05rem, 1.1rem + 3.9vw, 5.25rem);
+  --text-title--line-height: 1.02;
+  --text-sub: clamp(1.3rem, 1rem + 1.2vw, 2.1rem);
+  --text-sub--line-height: 1.15;
+
+  --spacing-gutter: clamp(1rem, 3vw, 3rem);
+  --spacing-section: clamp(4.5rem, 8vw, 8.5rem);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-cream font-sans text-[1.0625rem] text-espresso antialiased;
+    line-height: 1.55;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-normal;
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+  ::selection {
+    @apply bg-terra text-milk;
+  }
+  .sheet:not([open]) {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-14 items-center justify-center gap-3 px-6 text-center font-bold transition-colors;
+  }
+  .btn-terra {
+    @apply bg-terra text-milk hover:bg-terra-deep;
+  }
+  .btn-dark {
+    @apply bg-espresso text-cream hover:bg-roast;
+  }
+  .btn-cream {
+    @apply bg-cream text-espresso hover:bg-milk;
+  }
+  .btn-line {
+    @apply border-2 border-current;
+  }
+  .link {
+    @apply inline-flex min-h-11 items-center font-bold underline decoration-2 underline-offset-4 hover:decoration-4;
+  }
+  .field > label,
+  .legend {
+    @apply mb-2 block font-bold;
+  }
+  .field :is(input, textarea) {
+    @apply block min-h-14 w-full appearance-none rounded-none border-2 border-espresso bg-milk px-4 py-3 text-lg;
+  }
+  .field :is(input, textarea):focus {
+    @apply outline-none;
+    box-shadow: inset 0 0 0 2px var(--color-espresso);
+  }
+  .field [aria-invalid="true"] {
+    @apply border-terra;
+  }
+  .field-hint {
+    @apply mt-2 text-sm;
+  }
+  .field-error {
+    @apply mt-2 text-sm font-bold text-terra-deep;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

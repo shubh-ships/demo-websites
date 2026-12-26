@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #f4f0e3;
+  --color-sand: #dfd3ba;
+  --color-leaf: #5d6d50;
+  --color-canopy: #2c382b;
+  --color-charcoal: #292a27;
+  --color-stone: #64655c;
+
+  --font-serif: var(--font-ibarra), Georgia, serif;
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+
+  --text-hero: clamp(3.1rem, 1.6rem + 6.6vw, 8.25rem);
+  --text-hero--line-height: 0.94;
+  --text-title: clamp(2.35rem, 1.7rem + 2.7vw, 4.5rem);
+  --text-title--line-height: 1.02;
+  --text-sub: clamp(1.6rem, 1.35rem + 1vw, 2.35rem);
+  --text-sub--line-height: 1.15;
+  --text-lede: clamp(1.35rem, 1.15rem + 0.9vw, 2rem);
+  --text-lede--line-height: 1.38;
+
+  --spacing-gutter: clamp(1.25rem, 4.4vw, 5rem);
+  --spacing-section: clamp(5rem, 10vw, 10rem);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ivory font-sans text-charcoal antialiased;
+    line-height: 1.65;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif font-normal;
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  [role="button"],
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  ::selection {
+    @apply bg-leaf text-ivory;
+  }
+  .sheet:not([open]) {
+    display: none;
+  }
+  .sheet::backdrop {
+    background: transparent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-13 items-center justify-center gap-3 px-7 text-base transition-colors duration-300;
+  }
+  .btn-leaf {
+    @apply bg-leaf text-ivory hover:bg-canopy;
+  }
+  .btn-ivory {
+    @apply bg-ivory text-charcoal hover:bg-sand;
+  }
+  .btn-line {
+    @apply border border-current hover:bg-charcoal hover:text-ivory;
+  }
+  .link {
+    @apply inline-flex min-h-11 items-center underline decoration-1 underline-offset-[0.4em] transition-[text-underline-offset] duration-300 hover:underline-offset-[0.6em];
+  }
+
+  /* Forms: one ruled line per answer, like a guest book. */
+  .field label {
+    @apply block text-sm text-stone;
+  }
+  .field :is(input, select, textarea) {
+    @apply mt-1 block min-h-12 w-full appearance-none rounded-none border-0 border-b border-charcoal/35 bg-transparent px-0 py-2 font-serif text-xl text-charcoal transition-colors;
+  }
+  .field :is(input, select, textarea):hover {
+    @apply border-charcoal;
+  }
+  .field :is(input, select, textarea):focus {
+    @apply border-leaf outline-none;
+    box-shadow: 0 1px 0 0 var(--color-leaf);
+  }
+  .field [aria-invalid="true"] {
+    @apply border-[#9b3d22];
+  }
+  .field select {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' fill='none' stroke='%23292a27'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 2px center;
+  }
+  .field-hint {
+    @apply mt-2 text-sm text-stone;
+  }
+  .field-error {
+    @apply mt-2 text-sm text-[#8f3419];
+  }
+  .field-dark :is(label, .field-hint) {
+    @apply text-ivory/80;
+  }
+  .field-dark :is(input, select) {
+    @apply border-ivory/50 text-ivory;
+    color-scheme: dark;
+  }
+  .field-dark :is(input, select):is(:hover, :focus) {
+    @apply border-ivory;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* The opening photo comes to rest once, like a door swinging open. */
+.hero-settle {
+  animation: settle 2.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes settle {
+  from {
+    transform: scale(1.07);
+  }
+}
